@@ -1,0 +1,119 @@
+---
+title: "First Quarto Document"
+author: "Adam Kungl and George Washington"
+date: 2026-11-20
+toc: true
+format: pdf
+editor: visual
+---
+
+# Diamond Price Analysis
+
+![](diamondspic.jpg)
+
+## Loading the Data
+
+```{r}
+#| label: load-data
+#| echo: true
+#| warning: false
+#| message: false
+
+# Load the diamonds dataset from ggplot2
+library(ggplot2)
+```
+
+From ggplot2, we can get the diamonds dataset, which is what will be used in this document.
+
+## Creating Scatterplot of Diamond Carat vs Price
+
+**Diamond Carat vs Price**
+
+```{r}
+#| label: diamond-scatterplot
+#| fig-cap: "Scatterplot showing carat compared to price."
+#| echo: true
+#| fig-width: 12
+#| fig-height: 8
+#| warning: false
+#| message: false
+
+# Create a scatterplot showing diamond carat vs price
+plot(diamonds$carat, diamonds$price,
+     xlab = "Carat Weight",
+     ylab = "Price in USD",
+     col = "blue",
+     pch = 10)
+```
+
+This is a good start. However, there isn't a clear relationship yet. We can use linear regression to find a trendline that would allow us to see the relationship easier.
+
+## Creating Linear Regression Model
+
+```{r}
+#| label: regression-model
+#| echo: true
+#| warning: false
+#| message: false
+
+## Create a linear regression model to predict price from carat
+model <- lm(price ~ carat, data = diamonds)
+```
+
+## Adding a Red Trendline to the Scatterplot
+
+**Diamond Carat vs Price with Trendline**
+
+```{r}
+#| label: trendline
+#| fig-cap: "Scatterplot showing carat compared to price, with a trendline."
+#| echo: true
+#| fig-width: 12
+#| fig-height: 8
+#| warning: false
+#| message: false
+
+plot(diamonds$carat, diamonds$price,
+     xlab = "Carat Weight",
+     ylab = "Price in USD",
+     col = "blue",
+     pch = 10)
+
+# Add the red regression trendline
+abline(model, col = "red", lwd = 2)
+```
+
+As seen in the visualization above, the red trendline is able to show us that there is a positive correlation between the weight of the diamonds, and their price. As the diamonds get heavier, their prices tend to increase as well. **However**, as seen in the scatterplot, it is possible that diamonds with different weights but similar prices.
+
+## Learning more about Linear Regression in R
+
+If you would like to learn more about linear regression in R, you can visit [This DataCamp Tutorial](https://www.datacamp.com/tutorial/linear-regression-R).
+
+## References
+
+Diamond Carat weight. Thenetjeweler. (2026). https://thenetjeweler.com/pages/diamond-carat-weight?srsltid=AYCX9vJFHXtkY_xeMny1-koHnIzddx_7hgeFwtBwl2ARecqgYlr1rw2v 
+
+## Appendix: R Code
+
+```{r}
+#| label: appendix-code
+#| echo: true
+#| eval: false
+
+# Load the dataset
+library(ggplot2)
+
+# Create a scatterplot
+plot(diamonds$carat, diamonds$price,
+     xlab = "Carat Weight",
+     ylab = "Price in USD",
+     col = "blue",
+     pch = 10)
+
+# Create a linear regression model
+model <- lm(price ~ carat, data = diamonds)
+
+# Add the red regression trendline
+abline(model, col = "red", lwd = 2)
+```
+-----------------------------------------------------------------------
