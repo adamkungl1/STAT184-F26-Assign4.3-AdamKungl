@@ -14,3 +14,5 @@
        pch = 10)
 abline(model, col = "red", lwd = 2)
 This assignment helped me understand how important creating visualizations are to identifying trends.
+4. Contact
+   ask5837@psu.edu
